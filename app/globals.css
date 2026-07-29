@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+    :root{
+      --ink:#12213B; --ink-2:#182A47; --ink-3:#23395C; --ink-4:#2D4670;
+      --paper:#F8F4E9; --paper-2:#EFE6D1; --paper-3:#E2D4B4;
+      --ink-text:#1C2333; --muted-onpaper:#6B6754; --muted-onink:#93A1C2;
+      --rule:#3B6C93; --rule-soft:#6C93B4; --rule-glow:rgba(59,108,147,.28);
+      --gold:#C89A44; --gold-soft:#E4C583; --gold-glow:rgba(200,154,68,.35);
+      --brick:#A04A38; --brick-soft:#C97A67;
+      --pine:#3F6E52; --pine-soft:#6FA382;
+      --shadow-lg: 0 24px 60px -20px rgba(6,12,26,.45);
+      --shadow-md: 0 12px 30px -12px rgba(6,12,26,.35);
+      --shadow-card: 0 2px 0 rgba(28,35,51,.06), 0 18px 34px -18px rgba(18,33,59,.28);
+    }
+
+    .rc-root *{ box-sizing:border-box; }
+    .rc-root{
+      font-family:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+      color:var(--ink-text);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    .rc-root ::selection{ background:var(--gold-soft); color:var(--ink); }
+
+    .f-display{ font-family:'Fraunces', Georgia, serif; font-optical-sizing:auto; }
+    .f-body{ font-family:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; }
+    .f-mono{ font-family:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
+
+    /* --- superfícies --- */
+    .bg-ink{ background-color:var(--ink); }
+    .bg-ink-2{ background-color:var(--ink-2); }
+    .bg-ink-3{ background-color:var(--ink-3); }
+    .bg-paper{ background-color:var(--paper); }
+    .bg-paper-2{ background-color:var(--paper-2); }
+    .bg-gold{ background-color:var(--gold); }
+    .bg-rule{ background-color:var(--rule); }
+    .bg-pine{ background-color:var(--pine); }
+    .bg-brick{ background-color:var(--brick); }
+    .text-ink{ color:var(--ink); }
+    .text-inktext{ color:var(--ink-text); }
+    .text-paper{ color:var(--paper); }
+    .text-gold{ color:var(--gold); }
+    .text-rule{ color:var(--rule); }
+    .text-pine{ color:var(--pine); }
+    .text-brick{ color:var(--brick); }
+    .text-muted-onpaper{ color:var(--muted-onpaper); }
+    .text-muted-onink{ color:var(--muted-onink); }
+    .border-ink3{ border-color:var(--ink-3); }
+    .border-rule{ border-color:var(--rule); }
+    .border-gold{ border-color:var(--gold); }
+    .border-paper3{ border-color:var(--paper-3); }
+
+    /* --- papel pautado (folha de redação) --- */
+    .ruled{
+      background-image: repeating-linear-gradient(
+        to bottom, transparent, transparent 31px, var(--paper-3) 31px, var(--paper-3) 32px
+      );
+      background-position: 0 8px;
+    }
+    .margin-rule{ border-left:2px solid var(--brick-soft); }
+
+    /* --- textura sutil de papel --- */
+    .paper-grain{
+      background-image: radial-gradient(circle at 1px 1px, rgba(28,35,51,.05) 1px, transparent 0);
+      background-size: 14px 14px;
+    }
+
+    /* --- cartas / índice de canto (estilo carta de baralho) --- */
+    .card-index{
+      font-family:'IBM Plex Mono', monospace;
+      font-size:10px; letter-spacing:.06em;
+      line-height:1;
+    }
+
+    /* --- flip card (carta de memorização) --- */
+    .flip-scene{ perspective:1600px; }
+    .flip-card{
+      position:relative; width:100%; height:100%;
+      transform-style:preserve-3d;
+      transition:transform .55s cubic-bezier(.45,.15,.2,1);
+    }
+    .flip-card.is-flipped{ transform:rotateY(180deg); }
+    .flip-face{
+      position:absolute; inset:0;
+      backface-visibility:hidden; -webkit-backface-visibility:hidden;
+      display:flex; flex-direction:column;
+    }
+    .flip-back{ transform:rotateY(180deg); }
+
+    /* --- scrollbar --- */
+    .rc-scroll::-webkit-scrollbar{ width:8px; height:8px; }
+    .rc-scroll::-webkit-scrollbar-track{ background:transparent; }
+    .rc-scroll::-webkit-scrollbar-thumb{ background:var(--ink-4); border-radius:8px; }
+    .rc-scroll-light::-webkit-scrollbar-thumb{ background:var(--paper-3); border-radius:8px; }
+
+    /* --- foco acessível --- */
+    .rc-root a:focus-visible, .rc-root button:focus-visible, .rc-root [tabindex]:focus-visible, .rc-root textarea:focus-visible, .rc-root input:focus-visible{
+      outline:2px solid var(--gold); outline-offset:2px; border-radius:6px;
+    }
+
+    /* --- animações --- */
+    @keyframes rcFadeUp{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:translateY(0);} }
+    @keyframes rcFadeIn{ from{ opacity:0;} to{ opacity:1;} }
+    @keyframes rcPulseSoft{ 0%,100%{ opacity:1;} 50%{ opacity:.55;} }
+    @keyframes rcSpin{ to{ transform:rotate(360deg);} }
+    @keyframes rcDash{ from{ stroke-dashoffset: var(--dash-start); } to{ stroke-dashoffset: var(--dash-end); } }
+    .rc-fade-up{ animation: rcFadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+    .rc-fade-in{ animation: rcFadeIn .4s ease both; }
+    .rc-pulse{ animation: rcPulseSoft 2.2s ease-in-out infinite; }
+    .rc-spin{ animation: rcSpin 1s linear infinite; }
+
+    @media (prefers-reduced-motion: reduce){
+      .flip-card{ transition:none; }
+      .rc-fade-up, .rc-fade-in, .rc-pulse, .rc-spin{ animation:none !important; }
+    }
+
+    @media (max-width: 1023px){
+      .rc-desktop-only{ display:none !important; }
+    }
+    @media (min-width: 1024px){
+      .rc-mobile-only{ display:none !important; }
+    }
+
+    /* --- escala tipográfica sob medida (o ambiente não compila valores arbitrários do Tailwind) --- */
+    .fs-9{ font-size:9px; } .fs-9-5{ font-size:9.5px; } .fs-10{ font-size:10px; }
+    .fs-11{ font-size:11px; } .fs-11-5{ font-size:11.5px; } .fs-12{ font-size:12px; }
+    .fs-12-5{ font-size:12.5px; } .fs-13{ font-size:13px; } .fs-13-5{ font-size:13.5px; }
+    .fs-14{ font-size:14px; } .fs-15{ font-size:15px; } .fs-16{ font-size:16px; } .fs-17{ font-size:17px; }
+    .lh-108{ line-height:1.08; } .lh-105{ line-height:1.05; }
+    .tr-12{ letter-spacing:0.12em; } .tr-15{ letter-spacing:0.15em; } .tr-18{ letter-spacing:0.18em; }
+    .w-18{ width:18px; } .h-18{ height:18px; }
+    .rounded-28{ border-radius:28px; }
+    .max-card{ max-width:580px; }
+    .max-65{ max-width:65%; }
+    .w-sidebar{ width:264px; }
+    .dot-badge-pos{ right:calc(50% - 18px); }
+
+    /* --- layout: cabeçalho hero e grids responsivos --- */
+    .hero-heading{ font-size:2.4rem; line-height:1.08; }
+    .hero-sub{ font-size:15px; }
+    .hero-grid{ display:grid; grid-template-columns:1fr; }
+    .science-grid{ display:grid; grid-template-columns:1fr; }
+    @media (min-width:640px){
+      .hero-heading{ font-size:3rem; }
+    }
+    @media (min-width:768px){
+      .hero-heading{ font-size:3.4rem; line-height:1.05; }
+      .hero-sub{ font-size:17px; }
+    }
+    @media (min-width:1024px){
+      .hero-grid{ grid-template-columns:1.15fr 0.85fr; }
+      .science-grid{ grid-template-columns:1fr 0.9fr; }
+    }
+
+    /* --- botão flutuante do WhatsApp --- */
+    .whatsapp-fab{
+      right: 20px;
+      bottom: 88px;
+      transition: transform .2s ease;
+    }
+    .whatsapp-fab:hover{ transform: scale(1.06); }
+    @media (min-width:1024px){
+      .whatsapp-fab{ right: 28px; bottom: 28px; }
+    }
+
+    /* --- deslocamento do conteúdo principal para a sidebar fixa no desktop --- */
+    .rc-main{ padding-left:0; }
+    @media (min-width:1024px){
+      .rc-main{ padding-left:264px; }
+    }
